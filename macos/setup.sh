@@ -51,3 +51,7 @@ brew install jandedobbeleer/oh-my-posh/oh-my-posh
 # terminal font
 brew install --cask font-meslo-lg-nerd-font
 
+# container & k8s tools
+brew install docker
+brew install kubernetes-cli
+brew install helm
