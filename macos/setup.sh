@@ -24,8 +24,8 @@ brew tap isen-ng/dotnet-sdk-versions
 brew install --cask dotnet-sdk8
 brew install --cask dotnet-sdk10
 
-# nodejs
-brew install node
+# install volta to manage node toolchain
+curl https://get.volta.sh | bash
 
 # freelens, k8s ui
 brew install --cask freelens
