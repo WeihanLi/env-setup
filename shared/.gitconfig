@@ -11,6 +11,9 @@
 [push]
         autoSetupRemote = true
 
+[credential]
+    helper = manager # this is required to use Git Credential Manager
+
 [alias]
 	a = add
 	aa = add -A .
@@ -24,15 +27,18 @@
 	f = fetch
 	pnv = push --no-verify
 	m = merge
-	main = "!git checkout main && git pull origin"
-	master = "!git checkout master && git pull origin"
-	dev = "!git checkout dev && git pull origin"
 	st = status
 	la = "!git config -l | grep alias | cut -c 7-"
 	last = log -1 HEAD
 	pullr = pull --rebase
 	sync = "!git pull --rebase && git push"
 	cleanup = "!git branch --merged | grep  -v '\\*\\|master\\|main\\|dev' | xargs -n 1 -r git branch -d"
+	mct = merge -m "merge" --allow-empty
+	pullo = "!f() { n=0; until [ $n -ge 3 ]; do git pull origin \"$@\" && break; n=$((n+1)); echo \"Fetch failed. Retrying ($n/3) in 2s...\"; sleep 2; done; [ $n -lt 3 ]; }; f"
+	pu = "!f() { n=0; until [ $n -ge 3 ]; do git push \"$@\" && break; n=$((n+1)); echo \"Push failed. Retrying ($n/3) in 2s...\"; sleep 2; done; [ $n -lt 3 ]; }; f"
+    main = !git checkout main && git pullo
+	master = !git checkout master && git pullo
+	dev = !git checkout dev && git pullo
 
 # https://dev.to/equiman/how-to-use-multiple-users-with-git-2e9l
 [includeIf "gitdir/i:C:/projects/work/"]
