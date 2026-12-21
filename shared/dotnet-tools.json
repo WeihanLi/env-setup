@@ -1,10 +1,10 @@
 {
     "tools": [
+        "csharp-repl",
         "dotnet-execute",
         "dotnet-httpie",
         "dotnet-counters",
         "dotnet-ef",
-        "dotnet-outdated-tool",
-        "dotnet-update-all-tools"
+        "dotnet-outdated-tool"
     ]
 }
