@@ -11,10 +11,6 @@
 # oh-my-posh
 oh-my-posh init pwsh --config "$env:POSH_THEMES_PATH/cloud-native-azure.omp.json" | Invoke-Expression
 
-# import-modules
-# support ConvertTo-Base64
-Import-Module Microsoft.PowerShell.TextUtility
-
 # module config
 
 Set-PSReadLineOption -PredictionViewStyle ListView
