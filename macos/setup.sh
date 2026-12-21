@@ -19,21 +19,19 @@ brew install git
 echo "Git config"
 cp ../shared/.gitconfig ~/.gitconfig
 
-# dotnet sdk, https://github.com/isen-ng/homebrew-dotnet-sdk-versions
-brew tap isen-ng/dotnet-sdk-versions
-brew install --cask dotnet-sdk8
-brew install --cask dotnet-sdk10
+# dotnet env setup https://learn.microsoft.com/en-us/dotnet/core/tools/dotnetup/getting-started
+curl -fsSL https://aka.ms/dotnetup/get-dotnetup.sh | bash
 
-# install volta to manage node toolchain
-curl https://get.volta.sh | bash
+# install mise to manage node toolchain, https://mise.jdx.dev/getting-started.html
+curl -fsSL https://mise.run | sh
 
 # freelens, k8s ui
-brew install --cask freelens
+brew install freelens
 
 # shell configure
 # https://docs.lextudio.com/blog/powershell-on-macos/
 echo "Install powershell"
-brew install --cask powershell
+brew install powershell
 # set powershell as default shell
 # chsh -s /usr/local/microsoft/powershell/7/pwsh
 
@@ -43,13 +41,13 @@ brew install --cask powershell
 
 # ghostty terminal
 echo "Install ghostty terminal"
-brew install --cask ghostty
+brew install ghostty
 
 # terminal theme
 echo "Install oh-my-posh"
 brew install jandedobbeleer/oh-my-posh/oh-my-posh
 # terminal font
-brew install --cask font-meslo-lg-nerd-font
+brew install font-meslo-lg-nerd-font
 
 # container & k8s tools
 brew install docker
