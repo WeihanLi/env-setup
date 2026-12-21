@@ -30,8 +30,6 @@ foreach ($app in $appsWithOverride) {
 }
 
 # install PowerShell modules
-# support ConvertTo-Base64/ConvertFrom-Base64
-Install-Module Microsoft.PowerShell.TextUtility
 
 # https://ohmyposh.dev/docs/installation/fonts
 # install fonts for posh
@@ -44,11 +42,6 @@ $psProfile = Get-Content ..\shared\pwsh-profile.ps1
 Add-Content -Path $PROFILE -Value @psProfile
 Write-Host "PowerShell profile configured" -ForegroundColor Green
 Get-Content -Path $PROFILE
-
-# openlens configure
-# install extensions, File => Extensions
-#   @alebcay/openlens-node-pod-menu
-#   @ottimis/lens-version-update
 
 # install fonts
 # JetBrains Mono # https://github.com/JetBrains/JetBrainsMono/releases
